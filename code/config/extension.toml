@@ -5,7 +5,7 @@ version = "0.1.0"
 
 # Description
 category = "isaacLab.manipulation"
-readme  = "README.md"
+readme  = "../README.md"
 
 # TODO: Change your package specifications
 # -----------------------------------------------------------------

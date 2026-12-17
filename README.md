@@ -30,7 +30,7 @@ The original workstation's simulator launcher is `D:\isaac\isaacsim\python.bat`,
 
 ## Local configuration
 
-Before running, configure source and asset paths for your installation. The source retains workstation-specific paths for the Isaac Lab extensions, robot USD assets, and terrain. Point the extension imports to `isaaclab-source/extensions/` and the robot assets to their locations under `code/`. Keep the customized framework modules on the Python import path.
+Configure the workstation-specific Isaac Lab extension paths in the training and evaluation scripts and the robot USD path in `isaaclab-source/extensions/omni.isaac.lab_assets/omni/isaac/lab_assets/snake_robot.py`. Use the extensions under `isaaclab-source/extensions/` and the robot model under `code/isaacLab/manipulation/assets/usd/`.
 
 Run the following commands from `code/`, replacing the simulator launcher path with your local installation path.
 
@@ -56,9 +56,9 @@ conda activate env_isaaclab
 D:\isaac\isaacsim\python scripts/rsl_rl/play.py --task Isaac-Navigation-Flat-Snake-Robot-Play-v0 --num_envs 64
 ```
 
-Evaluation requires a trained checkpoint in the configured log directory. Configure the run and checkpoint selection for the model to evaluate. Training logs and model checkpoints are stored separately from the source repository.
+The repository includes [model_1999.pt](code/logs/rsl_rl/snake_robot_navigation/2026-05-11_00-40-31/model_1999.pt). To select this filename in the active run, append `--checkpoint model_1999.pt` to the evaluation command.
 
-The evaluation configuration refers to `outputs_eval2/combined.usd`. Set this path to the evaluation scene on your machine and ensure its referenced USD assets and textures are available.
+Set `self.scene.terrain.usd_path` in `NavigationEnvCfg_PLAY` to your local evaluation scene (`combined.usd`). Keep its referenced terrain models and textures accessible.
 
 ## Procedural terrain generation
 
@@ -86,7 +86,7 @@ The script uses these parameters:
 | Number of assets | 500 |
 | Output format | `.usd` |
 
-Generated terrain assets are stored separately. The generation output `generated_terrain` and the composed evaluation scene `outputs_eval2/combined.usd` serve different purposes; evaluation also requires the scene composition and its referenced assets.
+The generator produces individual terrain assets. Evaluation uses a separately composed USD scene.
 
 ## Licenses
 

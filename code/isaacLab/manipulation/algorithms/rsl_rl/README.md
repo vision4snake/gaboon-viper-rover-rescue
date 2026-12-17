@@ -6,7 +6,7 @@ This code is an evolution of `rl-pytorch` provided with NVIDIA's Isaac GYM.
 | :zap:        The `algorithms` branch supports additional algorithms (SAC, DDPG, DSAC, and more)! |
 | ------------------------------------------------------------------------------------------------ |
 
-Only PPO is implemented for now. More algorithms will be added later.
+The snake navigation task uses proximal policy optimization (PPO).
 Contributions are welcome.
 
 **Maintainer**: David Hoeller and Nikita Rudin <br/>
