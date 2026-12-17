@@ -47,8 +47,6 @@ The navigation task uses the bundled RSL-RL PPO implementation. Its configuratio
 code/isaacLab/manipulation/tasks/Snake_robot/navigation/config/snake_robot/navigation_env_cfg.py
 ```
 
-The current training configuration inherits a plane terrain.
-
 ## Evaluation
 
 ```bat
